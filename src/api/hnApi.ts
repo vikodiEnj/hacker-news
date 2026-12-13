@@ -9,6 +9,7 @@ export const getNewStoryIds = async (): Promise<number[]> => {
   }
   return response.json();
 };
+// => получаю массив Id-шек новостей
 
 export const getStoryOrComment = async <T extends Story | StoryComment>(
   id: number,
@@ -19,3 +20,5 @@ export const getStoryOrComment = async <T extends Story | StoryComment>(
   }
   return response.json();
 };
+// => получаю один item по id. Новость и коммент лежат по одному
+//    адресу, поэтому функция одна

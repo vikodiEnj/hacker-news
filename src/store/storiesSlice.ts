@@ -1,10 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { getNewStoryIds, getStoryOrComment } from "../api/hnApi";
 import { createAppAsyncThunk } from "../hooks/hooks";
-import type { Story, InitialStateType } from "../types/types";
+import type { Story, InitialStoriesStateType } from "../types/types";
 
 export const fetchStories = createAppAsyncThunk(
-  "getStories",
+  "stories/fetchStories",
   async (_, thunkApi) => {
     try {
       const storiesIds = (await getNewStoryIds()).slice(0, 100);
@@ -19,14 +19,14 @@ export const fetchStories = createAppAsyncThunk(
   },
 );
 
-const initialState: InitialStateType = {
+const initialState: InitialStoriesStateType = {
   stories: [],
   loading: true,
   error: null,
 };
 
 const storiesSlice = createSlice({
-  name: "stories/fetchStories",
+  name: "stories",
   initialState,
   reducers: {},
   extraReducers(builder) {

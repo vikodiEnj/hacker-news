@@ -1,9 +1,11 @@
 import { configureStore } from "@reduxjs/toolkit";
 import storiesReducer from "./storiesSlice";
+import storyReducer from "./storySlice";
 
 export const store = configureStore({
   reducer: {
     stories: storiesReducer,
+    story: storyReducer,
   },
 });
 

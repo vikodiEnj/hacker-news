@@ -22,11 +22,16 @@ export type StoryComment = {
   dead?: boolean;
 };
 
+export type Stories = Story[];
 
-export type Stories = Story[]
-
-export type InitialStateType = {
+export type InitialStoriesStateType = {
   stories: Stories;
+  loading: boolean;
+  error: string | null;
+};
+
+export type InitialStoryStateType = {
+  story: Story | null;
   loading: boolean;
   error: string | null;
 };
