@@ -14,30 +14,39 @@ const CommentItem = ({ comment }: CommentItemProps): React.JSX.Element => {
   const dispatch = useAppDispatch();
   const comments = useAppSelector((state) => state.comments.comments);
   return (
-    <>
+    <div className="comment">
       {comment.deleted ? (
-        <div>[Комментарий удалён]</div>
+        <div className="comment__removed">[Комментарий удалён]</div>
       ) : comment.dead ? (
-        <div>[Комментарий скрыт модераторами]</div>
+        <div className="comment__removed">[Комментарий скрыт модераторами]</div>
       ) : (
-        <div>
-          <div dangerouslySetInnerHTML={{ __html: comment.text ?? "" }} />
-          <div> {comment.by} </div>
-          <div> {formatDate(comment.time)} </div>
-        </div>
+        <>
+          <div className="comment__meta">
+            <span className="comment__avatar" aria-hidden="true">
+              {comment.by?.[0]?.toUpperCase()}
+            </span>
+            <span className="comment__author">{comment.by}</span>
+            <span className="comment__date">{formatDate(comment.time)}</span>
+          </div>
+          <div
+            className="comment__text"
+            dangerouslySetInnerHTML={{ __html: comment.text ?? "" }}
+          />
+        </>
       )}
       {answers ? (
         <button
+          className="link-btn"
           onClick={() => {
             if (!isOpen && comment.kids) dispatch(fetchComments(comment.kids));
             setIsOpen(!isOpen);
           }}
         >
-          {isOpen ? "Скрыть" : `Ответы(${answers})`}
+          {isOpen ? "▾ Скрыть ответы" : `▸ Ответы (${answers})`}
         </button>
       ) : null}
       {isOpen && (
-        <ul>
+        <ul className="comment-list comment-list--nested">
           {comment.kids?.map((id) => {
             const child = comments[id];
             if (!child) return null;
@@ -49,7 +58,7 @@ const CommentItem = ({ comment }: CommentItemProps): React.JSX.Element => {
           })}
         </ul>
       )}
-    </>
+    </div>
   );
 };
 
