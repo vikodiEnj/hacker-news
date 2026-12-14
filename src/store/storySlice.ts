@@ -8,7 +8,8 @@ export const fetchStory = createAppAsyncThunk(
   async (id: number, thunkApi) => {
     try {
       const story = await getStoryOrComment<Story>(id);
-      if (story === null) return thunkApi.rejectWithValue("Новость не найдена");
+      if (story === null || story.type !== "story")
+        return thunkApi.rejectWithValue("Новость не найдена");
       return story;
     } catch (error) {
       return thunkApi.rejectWithValue("Не удалось загрузить новость");

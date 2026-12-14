@@ -35,3 +35,9 @@ export type InitialStoryStateType = {
   loading: boolean;
   error: string | null;
 };
+
+export type InitialStoryCommentType = {
+  comments: Record<number, StoryComment>;
+  loading: boolean;
+  error: string | null;
+};
