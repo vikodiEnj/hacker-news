@@ -1,5 +1,7 @@
 # Hacker News
 
+**Демо:** https://hacker-news-rosy.vercel.app
+
 Интерфейс для [Hacker News](https://news.ycombinator.com/) на React + TypeScript + Redux Toolkit. Данные берутся напрямую с фронтенда из [официального Hacker News API](https://github.com/HackerNews/API).
 
 ## Возможности
