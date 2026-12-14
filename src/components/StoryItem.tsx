@@ -8,12 +8,18 @@ type StoryItemProps = {
 
 const StoryItem = ({ story }: StoryItemProps): React.JSX.Element => {
   return (
-    <>
-      <Link to={`/item/${story.id}`}>{story.title}</Link>
-      <div> {story.score} </div>
-      <div> {story.by} </div>
-      <div> {formatDate(story.time)} </div>
-    </>
+    <div className="story-item">
+      <Link to={`/item/${story.id}`} className="story-item__title">
+        {story.title}
+      </Link>
+      <div className="meta">
+        <span className="meta__score">▲ {story.score}</span>
+        <span>
+          от <span className="meta__author">{story.by}</span>
+        </span>
+        <span>{formatDate(story.time)}</span>
+      </div>
+    </div>
   );
 };
 

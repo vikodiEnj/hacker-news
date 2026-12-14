@@ -32,42 +32,76 @@ const StoryPage = (): React.JSX.Element => {
 
   return (
     <>
-      {storyLoading && "Загрузка..."}
-      {storyError && <p>{storyError}</p>}
+      <div className="toolbar">
+        <button className="btn" onClick={() => navigate("/")}>
+          ← Назад к списку
+        </button>
+      </div>
+
+      {storyLoading && (
+        <p className="status status--loading">Загружаем новость…</p>
+      )}
+      {storyError && <p className="error">{storyError}</p>}
 
       {!storyLoading && !storyError && story && (
         <div>
-          <div>
-            <div>{story.title}</div>
+          <article className="story">
+            <h1 className="story__title">{story.title}</h1>
+            <div className="meta">
+              <span className="meta__score">▲ {story.score}</span>
+              <span>
+                от <span className="meta__author">{story.by}</span>
+              </span>
+              <span>{formatDate(story.time)}</span>
+              <span>💬 {story.descendants}</span>
+            </div>
             {story.url && (
-              <a href={story.url} target="_blank" rel="noreferrer">
-                Ссылка на статью
+              <a
+                className="story__link"
+                href={story.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Читать статью ↗
               </a>
             )}
-            <div>{formatDate(story.time)}</div>
-            <div>{story.by}</div>
-            <div>{story.descendants}</div>
-          </div>
-          <ul>
-            {story.kids?.map((id) => {
-              const comment = comments[id];
-              if (!comment) return null;
-              return (
-                <li key={id}>
-                  <CommentItem comment={comment} />
-                </li>
-              );
-            })}
-          </ul>
-          <button onClick={() => dispatch(fetchStory(Number(id)))}>
-            Обновить комментарии
-          </button>
-          {commentsLoading && "Загрузка комментариев..."}
-          {commentsError && <p>{commentsError}</p>}
+          </article>
+
+          <section>
+            <div className="comments__header">
+              <h2 className="comments__title">
+                Комментарии ({story.descendants})
+              </h2>
+              <button
+                className="btn"
+                onClick={() => dispatch(fetchStory(Number(id)))}
+              >
+                ↻ Обновить комментарии
+              </button>
+            </div>
+            {!story.kids?.length && (
+              <p className="comments__empty">Комментариев пока нет</p>
+            )}
+            {commentsError && <p className="error">{commentsError}</p>}
+            <ul className="comment-list">
+              {story.kids?.map((id) => {
+                const comment = comments[id];
+                if (!comment) return null;
+                return (
+                  <li key={id}>
+                    <CommentItem comment={comment} />
+                  </li>
+                );
+              })}
+            </ul>
+            {commentsLoading && (
+              <p className="status status--small status--loading">
+                Загружаем комментарии…
+              </p>
+            )}
+          </section>
         </div>
       )}
-
-      <button onClick={() => navigate("/")}>Назад к списку</button>
     </>
   );
 };
